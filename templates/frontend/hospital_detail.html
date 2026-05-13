@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block title %}{{ hospital.name }} — MedStaff{% endblock %}
+{% block page_title %}Kasalxona ma'lumotlari{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <a href="{% url 'hospital_list' %}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i>Orqaga
+    </a>
+    <a href="{% url 'hospital_edit' hospital.pk %}" class="btn btn-primary">
+        <i class="bi bi-pencil me-1"></i>Tahrirlash
+    </a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-lg-4">
+        <div class="card p-4">
+            <div class="text-center mb-3">
+                <div style="font-size:4rem">
+                    <i class="bi bi-hospital" style="color:#0f4c81"></i>
+                </div>
+                <h5 class="fw-bold">{{ hospital.name }}</h5>
+                <span class="badge bg-primary">{{ hospital.get_hospital_type_display }}</span>
+            </div>
+            <hr>
+            <div class="mb-2"><i class="bi bi-geo-alt text-primary me-2"></i><strong>{{ hospital.get_region_display }}</strong></div>
+            <div class="mb-2 text-muted" style="font-size:.88rem"><i class="bi bi-map me-2"></i>{{ hospital.address }}</div>
+            {% if hospital.phone %}<div class="mb-2 text-muted" style="font-size:.88rem"><i class="bi bi-telephone me-2"></i>{{ hospital.phone }}</div>{% endif %}
+            {% if hospital.email %}<div class="mb-2 text-muted" style="font-size:.88rem"><i class="bi bi-envelope me-2"></i>{{ hospital.email }}</div>{% endif %}
+            {% if hospital.website %}<div class="mb-2" style="font-size:.88rem"><i class="bi bi-globe me-2"></i><a href="{{ hospital.website }}">{{ hospital.website }}</a></div>{% endif %}
+            {% if hospital.bed_count %}<div class="text-muted" style="font-size:.88rem"><i class="bi bi-hospital me-2"></i>{{ hospital.bed_count }} o'rin</div>{% endif %}
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <div class="card p-0">
+            <div class="card-header bg-white border-0 pt-3 px-4 pb-0 d-flex justify-content-between">
+                <h6 class="fw-bold mb-0"><i class="bi bi-people me-2 text-primary"></i>Xodimlar ({{ staff|length }})</h6>
+                <a href="{% url 'staff_add' %}" class="btn btn-sm btn-primary">+ Qo'shish</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table mb-0">
+                    <thead>
+                        <tr><th>Xodim</th><th>Lavozim</th><th>Yosh</th><th>Tajriba</th><th>Ish vaqti</th><th></th></tr>
+                    </thead>
+                    <tbody>
+                        {% for person in staff %}
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="avatar" style="background:#e8f4fd;color:#0f4c81">{{ person.first_name.0 }}{{ person.last_name.0 }}</div>
+                                    <div>
+                                        <div class="fw-semibold" style="font-size:.88rem">{{ person.full_name }}</div>
+                                        <div class="text-muted" style="font-size:.76rem">{{ person.phone|default:'' }}</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="badge-position">{{ person.get_position_display }}</span></td>
+                            <td style="font-size:.85rem">{{ person.age }}</td>
+                            <td style="font-size:.85rem">{{ person.experience_years }} yil</td>
+                            <td style="font-size:.82rem">{{ person.get_shift_display }}</td>
+                            <td>
+                                <a href="{% url 'staff_detail' person.pk %}" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="6" class="text-center text-muted py-4">Hali xodim yo'q</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

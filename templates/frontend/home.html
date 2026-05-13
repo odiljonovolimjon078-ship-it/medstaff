@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+{% block title %}Bosh sahifa — MedStaff{% endblock %}
+{% block page_title %}Bosh sahifa{% endblock %}
+
+{% block content %}
+<!-- Stat cards -->
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card" style="background:linear-gradient(135deg,#1e40af,#3b82f6)">
+            <div class="blob"></div><div class="blob2"></div>
+            <i class="bi bi-people-fill icon"></i>
+            <p>Jami xodimlar</p>
+            <h2>{{ total_staff }}</h2>
+            <div class="trend"><i class="bi bi-arrow-up-right"></i> Faol xodimlar</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card" style="background:linear-gradient(135deg,#0e7490,#06b6d4)">
+            <div class="blob"></div><div class="blob2"></div>
+            <i class="bi bi-hospital-fill icon"></i>
+            <p>Kasalxonalar</p>
+            <h2>{{ total_hospitals }}</h2>
+            <div class="trend"><i class="bi bi-geo-alt"></i> Barcha viloyatlar</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card" style="background:linear-gradient(135deg,#065f46,#10b981)">
+            <div class="blob"></div><div class="blob2"></div>
+            <i class="bi bi-activity icon"></i>
+            <p>Faol bo'limlar</p>
+            <h2>13</h2>
+            <div class="trend"><i class="bi bi-check-circle"></i> Ishlamoqda</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card" style="background:linear-gradient(135deg,#92400e,#f59e0b)">
+            <div class="blob"></div><div class="blob2"></div>
+            <i class="bi bi-award-fill icon"></i>
+            <p>O'rtacha tajriba</p>
+            <h2>3 yil</h2>
+            <div class="trend"><i class="bi bi-briefcase"></i> Mutaxassislar</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <!-- Recent staff table -->
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="d-flex align-items-center justify-content-between px-4 pt-3 pb-2">
+                <div>
+                    <div class="section-label"><i class="bi bi-clock-history text-primary"></i>So'nggi xodimlar</div>
+                </div>
+                <a href="{% url 'staff_list' %}" class="btn btn-sm btn-outline-primary">Barchasi →</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table mb-0">
+                    <thead>
+                        <tr>
+                            <th>Xodim</th>
+                            <th>Lavozim</th>
+                            <th>Kasalxona</th>
+                            <th>Tajriba</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for person in recent_staff %}
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="avatar">{{ person.first_name.0 }}{{ person.last_name.0 }}</div>
+                                    <div>
+                                        <div class="fw-semibold" style="font-size:.88rem">{{ person.full_name }}</div>
+                                        <div class="text-muted" style="font-size:.74rem">{{ person.age }} yosh</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="badge-pos">{{ person.get_position_display }}</span></td>
+                            <td style="font-size:.84rem">{{ person.hospital.name }}</td>
+                            <td style="font-size:.84rem"><i class="bi bi-briefcase text-muted me-1"></i>{{ person.experience_years }} yil</td>
+                            <td>
+                                <a href="{% url 'staff_detail' person.pk %}" class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="text-center text-muted py-5">
+                                <i class="bi bi-people fs-2 d-block mb-2 opacity-25"></i>
+                                Hali xodimlar yo'q. <a href="{% url 'staff_add' %}">Qo'shish</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Side widgets -->
+    <div class="col-lg-4">
+        <!-- Top hospitals -->
+        <div class="card p-3 mb-3">
+            <div class="section-label mb-3"><i class="bi bi-hospital-fill text-primary"></i>Top kasalxonalar</div>
+            {% for h in top_hospitals %}
+            <div class="d-flex align-items-center gap-2 mb-2 p-2 rounded-3" style="background:#f8fafc">
+                <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#dbeafe,#bfdbfe);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0">
+                    <i class="bi bi-hospital" style="color:#0f4c81"></i>
+                </div>
+                <div class="flex-grow-1" style="overflow:hidden">
+                    <div style="font-size:.82rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ h.name }}</div>
+                    <div class="text-muted" style="font-size:.72rem">{{ h.get_region_display }}</div>
+                </div>
+                <span class="badge" style="background:#1e40af;color:white;font-size:.7rem;border-radius:8px;padding:3px 8px">{{ h.sc }}</span>
+            </div>
+            {% empty %}
+            <p class="text-muted small text-center py-2">Hali kasalxona yo'q</p>
+            {% endfor %}
+            <a href="{% url 'hospital_list' %}" class="btn btn-outline-primary btn-sm w-100 mt-2">Barchasi →</a>
+        </div>
+
+        <!-- Position chart -->
+        <div class="card p-3">
+            <div class="section-label mb-3"><i class="bi bi-bar-chart-fill text-success"></i>Lavozimlar</div>
+            {% for stat in position_stats %}
+            <div class="mb-2">
+                <div class="d-flex justify-content-between mb-1">
+                    <small class="fw-semibold" style="font-size:.78rem">{{ stat.name }}</small>
+                    <small class="text-muted" style="font-size:.75rem">{{ stat.count }}</small>
+                </div>
+                <div class="progress" style="height:5px;border-radius:8px;background:#e2e8f0">
+                    <div class="progress-bar" style="width:{{ stat.count }}0%;background:linear-gradient(90deg,#1e40af,#3b82f6);border-radius:8px"></div>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-muted small text-center">Ma'lumot yo'q</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

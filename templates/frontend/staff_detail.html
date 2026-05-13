@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+{% block title %}{{ person.full_name }} — MedStaff{% endblock %}
+{% block page_title %}Xodim ma'lumotlari{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <a href="{% url 'staff_list' %}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i>Orqaga
+    </a>
+    <div class="d-flex gap-2">
+        <a href="{% url 'staff_edit' person.pk %}" class="btn btn-primary">
+            <i class="bi bi-pencil me-1"></i>Tahrirlash
+        </a>
+        <a href="{% url 'staff_delete' person.pk %}" class="btn btn-outline-danger">
+            <i class="bi bi-trash me-1"></i>O'chirish
+        </a>
+    </div>
+</div>
+
+<div class="row g-3">
+    <!-- Profile card -->
+    <div class="col-lg-4">
+        <div class="card p-4 text-center">
+            {% if person.photo %}
+            <img src="{{ person.photo.url }}" width="120" height="120"
+                 style="border-radius:20px;object-fit:cover;margin:0 auto 1rem" class="d-block">
+            {% else %}
+            <div class="avatar mx-auto mb-3" style="width:100px;height:100px;background:linear-gradient(135deg,#0f4c81,#00b4d8);color:white;font-size:2.2rem;border-radius:20px">
+                {{ person.first_name.0 }}{{ person.last_name.0 }}
+            </div>
+            {% endif %}
+            <h5 class="fw-bold mb-1">{{ person.full_name }}</h5>
+            <span class="badge-position mb-3 d-inline-block">{{ person.get_position_display }}</span>
+
+            <div class="row g-2 text-center border-top pt-3">
+                <div class="col-4">
+                    <div class="fw-bold fs-5" style="color:#0f4c81">{{ person.age }}</div>
+                    <div class="text-muted" style="font-size:.75rem">Yosh</div>
+                </div>
+                <div class="col-4">
+                    <div class="fw-bold fs-5" style="color:#0f4c81">{{ person.experience_years }}</div>
+                    <div class="text-muted" style="font-size:.75rem">Yil tajriba</div>
+                </div>
+                <div class="col-4">
+                    <div class="fw-bold fs-5" style="color:#06d6a0">
+                        {% if person.is_active %}✓{% else %}✗{% endif %}
+                    </div>
+                    <div class="text-muted" style="font-size:.75rem">Holat</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Details -->
+    <div class="col-lg-8">
+        <div class="card p-4">
+            <h6 class="fw-bold mb-3 text-muted text-uppercase" style="font-size:.78rem;letter-spacing:1px">
+                <i class="bi bi-person me-2"></i>Shaxsiy ma'lumotlar
+            </h6>
+            <div class="row g-3 mb-4">
+                <div class="col-sm-6">
+                    <div class="text-muted" style="font-size:.78rem">Ism</div>
+                    <div class="fw-semibold">{{ person.first_name }}</div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="text-muted" style="font-size:.78rem">Familiya</div>
+                    <div class="fw-semibold">{{ person.last_name }}</div>
+                </div>
+                {% if person.middle_name %}
+                <div class="col-sm-6">
+                    <div class="text-muted" style="font-size:.78rem">Otasining ismi</div>
+                    <div class="fw-semibold">{{ person.middle_name }}</div>
+                </div>
+                {% endif %}
+                <div class="col-sm-6">
+                    <div class="text-muted" style="font-size:.78rem">Yosh</div>
+                    <div class="fw-semibold">{{ person.age }} yosh</div>
+                </div>
+                {% if person.phone %}
+                <div class="col-sm-6">
+                    <div class="text-muted" style="font-size:.78rem">Telefon</div>
+                    <div class="fw-semibold"><a href="tel:{{ person.phone }}">{{ person.phone }}</a></div>
+                </div>
+                {% endif %}
+                {% if person.email %}
+                <div class="col-sm-6">
+                    <div class="text-muted" style="font-size:.78rem">Email</div>
+                    <div class="fw-semibold">{{ person.email }}</div>
+                </div>
+                {% endif %}
+            </div>
+
+            <h6 class="fw-bold mb-3 text-muted text-uppercase" style="font-size:.78rem;letter-spacing:1px">
+                <i class="bi bi-briefcase me-2"></i>Ish ma'lumotlari
+            </h6>
+            <div class="row g-3 mb-4">
+                <div class="col-sm-6">
+                    <div class="text-muted" style="font-size:.78rem">Kasalxona</div>
+                    <div class="fw-semibold">
+                        <a href="{% url 'hospital_detail' person.hospital.pk %}" class="text-decoration-none">
+                            {{ person.hospital.name }}
+                        </a>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="text-muted" style="font-size:.78rem">Manzil</div>
+                    <div class="fw-semibold">{{ person.hospital.address }}</div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="text-muted" style="font-size:.78rem">Lavozim</div>
+                    <div class="fw-semibold">{{ person.get_position_display }}</div>
+                </div>
+                {% if person.specialization %}
+                <div class="col-sm-6">
+                    <div class="text-muted" style="font-size:.78rem">Mutaxassislik</div>
+                    <div class="fw-semibold">{{ person.specialization }}</div>
+                </div>
+                {% endif %}
+                <div class="col-sm-6">
+                    <div class="text-muted" style="font-size:.78rem">Tajriba</div>
+                    <div class="fw-semibold">{{ person.experience_years }} yil</div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="text-muted" style="font-size:.78rem">Ish vaqti</div>
+                    <div class="fw-semibold">{{ person.get_shift_display }}</div>
+                </div>
+                {% if person.hired_date %}
+                <div class="col-sm-6">
+                    <div class="text-muted" style="font-size:.78rem">Ishga kirgan</div>
+                    <div class="fw-semibold">{{ person.hired_date|date:"d.m.Y" }}</div>
+                </div>
+                {% endif %}
+                {% if person.salary %}
+                <div class="col-sm-6">
+                    <div class="text-muted" style="font-size:.78rem">Maosh</div>
+                    <div class="fw-semibold">{{ person.salary|floatformat:0 }} so'm</div>
+                </div>
+                {% endif %}
+            </div>
+
+            {% if person.notes %}
+            <h6 class="fw-bold mb-2 text-muted text-uppercase" style="font-size:.78rem;letter-spacing:1px">
+                <i class="bi bi-chat-text me-2"></i>Izoh
+            </h6>
+            <p class="text-muted mb-0" style="font-size:.9rem">{{ person.notes }}</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
